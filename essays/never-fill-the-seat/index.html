@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Never Fill the Seat</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="If it is not a hell yes, it is a hell no. What hiring for sales taught me about volume, outbound, and never settling for the maybe.">
+    <meta name="theme-color" content="#000000">
+    <link rel="canonical" href="https://www.rohammehrabi.com/essays/never-fill-the-seat">
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Never Fill the Seat">
+    <meta property="og:description" content="If it is not a hell yes, it is a hell no. What hiring for sales taught me about volume, outbound, and never settling for the maybe.">
+    <meta property="og:url" content="https://www.rohammehrabi.com/essays/never-fill-the-seat">
+    <meta property="og:image" content="https://www.rohammehrabi.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="article:author" content="Roham Mehrabi">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Ronin_xy">
+    <meta name="twitter:creator" content="@Ronin_xy">
+    <meta name="twitter:title" content="Never Fill the Seat">
+    <meta name="twitter:description" content="If it is not a hell yes, it is a hell no. What hiring for sales taught me about volume, outbound, and never settling for the maybe.">
+    <meta name="twitter:image" content="https://www.rohammehrabi.com/og-image.png">
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html { overscroll-behavior-y: none; }
+      html, body { min-height: 100%; height: 100%; }
+      body { background: #000; color: #fff; font-family: 'Manrope', sans-serif; }
+      #canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
+      .page-content { position: relative; z-index: 1; background: rgba(0,0,0,0.94); min-height: 100%; height: 100%; overflow-y: auto; }
+      header { background: #000; position: sticky; top: -3px; z-index: 2; padding: 35px 36px 32px 36px; display: flex; align-items: center; justify-content: space-between; }
+      header nav { display: flex; align-items: center; gap: 8px; }
+      header nav a {
+        font-family: 'Manrope', sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.05em; color: rgba(255,255,255,0.45); text-transform: lowercase; text-decoration: none; transition: color 0.3s ease; }
+      header nav a:hover { color: rgba(255,255,255,0.85); }
+      header nav a.active { color: rgba(255,255,255,0.85); }
+      header nav .sep { color: rgba(255,255,255,0.2); font-size: 13px; }
+      .home-link {
+        font-family: 'Syne', sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        text-transform: lowercase; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.3s ease; }
+      .home-link:hover { color: #fff; }
+      main { max-width: 680px; margin: 0 auto; padding: 60px 36px 120px; background: transparent; min-height: 100%; }
+      .essay-date { font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 400; letter-spacing: 0.1em; color: rgba(255,255,255,0.25); text-transform: uppercase; margin-bottom: 16px; }
+      h1 {
+        font-family: 'Syne', sans-serif;
+        font-size: 48px;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        text-transform: lowercase; color: #fff; line-height: 1.1; margin-bottom: 32px; }
+      .essay-body p { font-family: 'Manrope', sans-serif; font-size: 17px; font-weight: 400; line-height: 1.8; color: rgba(255,255,255,0.78); margin-bottom: 24px; }
+      .back-link {
+        display: inline-block;
+        margin-top: 48px;
+        font-family: 'Manrope', sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.05em; color: rgba(255,255,255,0.35); text-decoration: none; text-transform: lowercase; transition: color 0.3s ease; }
+      .back-link:hover { color: rgba(255,255,255,0.85); }
+    </style>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/three@0.113.0/build/three.min.js" defer></script>
+  </head>
+
+  <body>
+    <canvas id="canvas"></canvas>
+
+    <div class="page-content">
+    <header>
+      <nav>
+        <a href="/essays" class="active">essays</a>
+        <span class="sep">|</span>
+        <a href="/thoughts">thoughts</a>
+        <span class="sep">|</span>
+        <a href="/projects">projects</a>
+      </nav>
+      <a href="/" class="home-link">ROHAM</a>
+    </header>
+
+    <main>
+      <div class="essay-date">November 21, 2026 &nbsp;&middot;&nbsp; 2 min read</div>
+      <h1>Never Fill the Seat</h1>
+
+      <div class="essay-body">
+        <p>Over the past two to three weeks I have been hiring for sales. As our company grows, just Chris and I can't keep upping the number we close to sustain our month over month growth. It is a new problem for us, created by how fast we are growing, and it sharpened a rule I had only half understood but consistently heard in passing.</p>
+
+        <p>I think quotes and words get thrown around often, but until you truly face a situation that puts them into action, that is all they are. Just words.</p>
+
+        <p>I talked to a lot of strong people I found who applied. Good resumes with the right backgrounds, but something felt off after chatting with all of them. My gut told me this wouldn't solve our problem.</p>
+
+        <p>That gut feeling I fully recognized after chatting with one candidate.</p>
+
+        <p>If it is not a hell yes, it is a hell no. There is no third option that works out. There is no I will fill this spot for now because we need it.</p>
+
+        <p>People tend to settle always. I truly think that the reason is not bad judgment, it is low volume.</p>
+
+        <p>Talk to three people and the best of three is usually mediocre. Talk to thirty and one person resets what good looks like for the other 29. That person becomes your floor. Miss them, and your floor is the next name on the list.</p>
+
+        <p>Then you call a maybe a hell yes because you ran out of time, not because you ran out of better.</p>
+
+        <p>I am an avid proponent of volume negates luck. Elon put it bluntly when he said "do so much volume that failing becomes nearly impossible."</p>
+
+        <p>Hiring runs on the same rule. The person who makes everyone else look average is reachable. You just have to do enough to hit one of them.</p>
+
+        <p>Also, the best people are not on job boards applying on LinkedIn or work at a startup. They are busy being the best people somewhere else. I pick who I want and go get them, the same way I pick the accounts I want. So I outbound them, and I am in control of who I want to chat with and who I talk to.</p>
+
+        <p>LinkedIn Premium gives you around 120 messages a week, enough to test any motion, whether it's dinners I throw, an ICP I am testing, or a sales hire. Inbound gets you who is available. Reaching out gets you who you want even if it's tougher.</p>
+
+        <p>You should be getting turned down too. If everyone you reach out to says yes, you are not aiming high enough. I have guys drop in the middle of the process that I really wanted, and it makes me tighten my process all the more, because I actually cared.</p>
+
+        <p>I have been rejected plenty going after people above our weight class. That is the cost of aiming up, and it is so cheap.</p>
+
+        <p>And the thrill of landing a bigger fish, with all the effort that goes into it, brings life into my days. I do everything it takes to get that person, and that is the way I feel.</p>
+
+        <p>Landing one changes everything after it for you too. Jobs said A players hire A players and B players hire C players. The first great hire is the hardest and the most valuable, because the next great person says yes partly because the first one did. One B player lowers the ceiling for everyone following. One A player raises it.</p>
+
+        <p>People think the yes is the safe bet, because a hell yes is rare and the clock is loud when you need something fast. But hear this. Even the hell yes hires who check every box fail. How do you expect a good or a maybe not to?</p>
+
+        <p>Life is too short for anything below a hell yes, not because your time runs out, but because the wrong person wastes the time you have.</p>
+
+        <p>You pay for a maybe either way, just slower.</p>
+      </div>
+
+      <a href="/essays" class="back-link">&larr; back to essays</a>
+    </main>
+    </div>
+
+    <script type="text/javascript">window.__waterMode = "still";</script>
+
+    <script type="text/javascript" src="/index.js?v=20260911a" defer></script>
+    <script data-goatcounter="https://roham.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","vnsp5xxubc");</script>
+  </body>
+</html>
