@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>ROHAM</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Personal site of Roham Mehrabi — essays on sales, marketing, and my work.">
+    <meta name="author" content="Roham Mehrabi">
+    <meta name="theme-color" content="#000000">
+    <link rel="canonical" href="https://www.rohammehrabi.com/full">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Roham Mehrabi">
+    <meta property="og:description" content="Personal site of Roham Mehrabi — essays on sales, marketing, and my work.">
+    <meta property="og:url" content="https://www.rohammehrabi.com/full">
+    <meta property="og:image" content="https://www.rohammehrabi.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Roham Mehrabi pixel art avatar">
+    <meta property="og:site_name" content="Roham Mehrabi">
+    <meta property="og:locale" content="en_US">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Ronin_xy">
+    <meta name="twitter:creator" content="@Ronin_xy">
+    <meta name="twitter:title" content="Roham Mehrabi">
+    <meta name="twitter:description" content="Personal site of Roham Mehrabi — essays on sales, marketing, and my work.">
+    <meta name="twitter:image" content="https://www.rohammehrabi.com/og-image.png">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Roham Mehrabi",
+      "url": "https://www.rohammehrabi.com",
+      "image": "https://www.rohammehrabi.com/og-image.png",
+      "sameAs": [
+        "https://github.com/rxhxm",
+        "https://www.linkedin.com/in/rxhxm/",
+        "https://x.com/Ronin_xy"
+      ],
+      "jobTitle": "",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "San Francisco"
+      }
+    }
+    </script>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@700&family=Anton&family=Syne:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Warm up the water textures while three.js downloads -->
+    <link rel="preload" href="/tiles.jpg" as="image">
+    <link rel="preload" href="/xpos.jpg" as="image">
+    <link rel="preload" href="/xneg.jpg" as="image">
+    <link rel="preload" href="/ypos.jpg" as="image">
+    <link rel="preload" href="/zpos.jpg" as="image">
+    <link rel="preload" href="/zneg.jpg" as="image">
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        overflow: hidden;
+        background: #000;
+      }
+      #canvas {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+        opacity: 0;
+        transition: opacity 1.4s ease;
+      }
+      
+      #scrim {
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(ellipse 62% 55% at 50% 52%,
+          rgba(0, 0, 0, 0.4) 0%,
+          rgba(0, 0, 0, 0.14) 55%,
+          rgba(0, 0, 0, 0) 100%);
+        z-index: 5;
+        pointer-events: none;
+      }
+
+      #text-overlay {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: min(94vw, 1040px);
+        pointer-events: none;
+        z-index: 10;
+        text-align: center;
+        user-select: none;
+        animation: hero-in 1.5s cubic-bezier(0.22, 0.61, 0.36, 1) 0.15s both;
+      }
+      @keyframes hero-in {
+        from { opacity: 0; transform: translate(-50%, -47%); }
+        to   { opacity: 1; transform: translate(-50%, -50%); }
+      }
+
+      #ronin-svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+      }
+      .ronin-txt {
+        font-family: 'Anton', sans-serif;
+        font-size: 250px;
+        letter-spacing: -0.02em;
+        fill: #ffffff;
+      }
+
+      #subtitle {
+        font-family: 'Syne', sans-serif;
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: 0.2em;
+        color: rgba(255, 255, 255, 0.85);
+        text-align: center;
+        margin-bottom: 6px;
+        text-shadow: 0 1px 14px rgba(0, 0, 0, 0.6);
+        user-select: none;
+        text-transform: uppercase;
+      }
+
+      #top-left {
+        position: fixed;
+        top: 32px;
+        left: 36px;
+        z-index: 10;
+        pointer-events: none;
+        user-select: none;
+      }
+
+      #top-left a {
+        font-family: 'Syne', sans-serif;
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        color: rgba(255, 255, 255, 0.45);
+        text-transform: lowercase;
+        text-decoration: none;
+        pointer-events: auto;
+        cursor: pointer;
+        transition: color 0.3s ease;
+      }
+      #top-left a:hover {
+        color: rgba(255, 255, 255, 0.85);
+      }
+      #top-left .sep {
+        color: rgba(255, 255, 255, 0.2);
+        margin: 0 8px;
+        font-size: 16px;
+      }
+
+      #view-toggle {
+        position: fixed;
+        top: 32px;
+        right: 36px;
+        z-index: 10;
+        user-select: none;
+      }
+      #view-toggle a {
+        font-family: 'Syne', sans-serif;
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        color: rgba(255, 255, 255, 0.45);
+        text-transform: lowercase;
+        text-decoration: none;
+        cursor: pointer;
+        transition: color 0.3s ease;
+      }
+      #view-toggle a:hover {
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      #social-links {
+        position: fixed;
+        bottom: 32px;
+        right: 36px;
+        z-index: 10;
+        display: flex;
+        gap: 20px;
+        align-items: center;
+      }
+      #social-links a {
+        display: inline-block;
+        width: 18px;
+        height: 18px;
+        opacity: 0.3;
+        transition: opacity 0.3s ease;
+      }
+      #social-links a:hover {
+        opacity: 0.8;
+      }
+      #social-links a svg {
+        width: 100%;
+        height: 100%;
+        fill: #fff;
+      }
+
+      @media (max-width: 600px) {
+        #subtitle {
+          font-size: 12px;
+          letter-spacing: 0.15em;
+          margin-bottom: 4px;
+        }
+        #top-left {
+          top: max(20px, env(safe-area-inset-top));
+          left: 20px;
+        }
+        #top-left a,
+        #top-left .sep {
+          font-size: 14px;
+        }
+        #top-left .sep {
+          margin: 0 6px;
+        }
+        #view-toggle {
+          top: max(20px, env(safe-area-inset-top));
+          right: 20px;
+        }
+        #view-toggle a {
+          font-size: 14px;
+        }
+        #social-links {
+          bottom: max(20px, env(safe-area-inset-bottom));
+          right: 20px;
+          gap: 16px;
+        }
+      }
+    </style>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/three@0.113.0/build/three.min.js" defer></script>
+  </head>
+
+  <body>
+    <canvas id="canvas"></canvas>
+    <div id="scrim"></div>
+
+    <div id="top-left">
+      <a href="/essays">essays</a><span class="sep">|</span><a href="/projects">projects</a><span class="sep">|</span><a href="/thoughts">thoughts</a>
+    </div>
+
+    <div id="view-toggle">
+      <a href="/" title="Minimal version">minimal</a>
+    </div>
+
+    <div id="social-links">
+      <a href="https://github.com/rxhxm" target="_blank" title="GitHub"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.02 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg></a>
+      <a href="https://www.linkedin.com/in/rxhxm/" target="_blank" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg></a>
+      <a href="https://x.com/Ronin_xy" target="_blank" title="X"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+    </div>
+
+    <div id="text-overlay">
+      <div id="subtitle">A page for my work</div>
+      <svg id="ronin-svg" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="ROHAM">
+        <defs>
+          <filter id="liquid" x="-25%" y="-25%" width="150%" height="150%">
+            <feTurbulence id="liquid-turb" type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="7" result="n"/>
+            <feDisplacementMap id="liquid-disp" in="SourceGraphic" in2="n" scale="30" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+        </defs>
+        <text class="ronin-txt" x="500" y="238" text-anchor="middle" filter="url(#liquid)">ROHAM</text>
+      </svg>
+    </div>
+
+    <script type="text/javascript">
+    // Slow water-like drift for the hero name: oscillate the turbulence
+    // frequency and displacement strength on long, offset sine cycles so the
+    // motion never visibly loops. Throttled to ~30fps to stay light next to
+    // the water shader.
+    (function () {
+      var turb = document.getElementById('liquid-turb');
+      var disp = document.getElementById('liquid-disp');
+      if (!turb || !disp) return;
+      var t0 = performance.now();
+      var last = 0;
+      function tick(now) {
+        requestAnimationFrame(tick);
+        if (now - last < 33) return;
+        last = now;
+        var t = (now - t0) / 1000;
+        var bfx = 0.012 + 0.004 * Math.sin(t * 2 * Math.PI / 19);
+        var bfy = 0.020 + 0.005 * Math.sin(t * 2 * Math.PI / 13 + 1.7);
+        turb.setAttribute('baseFrequency', bfx.toFixed(5) + ' ' + bfy.toFixed(5));
+        disp.setAttribute('scale', (30 + 8 * Math.sin(t * 2 * Math.PI / 11 + 0.6)).toFixed(2));
+      }
+      requestAnimationFrame(tick);
+    })();
+    </script>
+
+    <script type="text/javascript" src="/index.js?v=20260911a" defer></script>
+    <script data-goatcounter="https://roham.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","vnsp5xxubc");</script>
+  </body>
+</html>
